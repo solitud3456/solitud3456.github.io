@@ -39,7 +39,7 @@ export const alleyOverlay = {
 export const sceneHotspots = [
   {
     id: 'about',
-    label: 'Thành — About Me',
+    label: 'Quốc Anh — About Me',
     description: 'Who I am and what I do',
     type: 'section',
     target: '#about',

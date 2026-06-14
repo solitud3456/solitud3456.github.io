@@ -65,7 +65,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="noir-kicker mb-5 inline-flex items-center gap-3"
+          className="noir-kicker mb-10 sm:mb-14 inline-flex items-center gap-3"
         >
           <span className="h-px w-8 bg-gold/60" />
           {hero.kicker}
