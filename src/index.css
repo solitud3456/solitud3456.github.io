@@ -1,0 +1,143 @@
+/* ============================================================================
+   GLOBAL STYLES  (Moss and Iron noir base layer)
+   ----------------------------------------------------------------------------
+   This sets the dark background, fonts, comic textures, and a few reusable
+   classes. Most colors come from tailwind.config.js — change them there.
+   ========================================================================== */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #0a0a0b;
+  color: #e6ddc8;
+  /* ⭐ BODY FONT (matches tailwind.config.js `body`). Comic Neue = readable comic
+     text; Comic Sans MS fallback covers Vietnamese accents Comic Neue lacks. */
+  font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+  /* Layered dark gradients = wet asphalt / mossy alley depth */
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(140, 47, 42, 0.12), transparent 55%),
+    radial-gradient(ellipse at 85% 15%, rgba(201, 162, 75, 0.1), transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(91, 107, 79, 0.1), transparent 60%),
+    linear-gradient(180deg, #0a0a0b 0%, #101013 50%, #0a0a0b 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* ---- Custom scrollbar (rusty gold) ---- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0b;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8c2f2a, #c9a24b);
+  border-radius: 8px;
+  border: 2px solid #0a0a0b;
+}
+
+/* ---- Text selection ---- */
+::selection {
+  background: rgba(201, 162, 75, 0.35);
+  color: #fff;
+}
+
+@layer components {
+  /* Comic-style caption box: cream paper, rough dark border, hand-lettered font */
+  .comic-caption {
+    @apply text-ink bg-bone px-4 py-3 leading-snug shadow-noir;
+    /* Patrick Hand SC = handwritten comic-narration feel (has Vietnamese accents) */
+    font-family: 'Patrick Hand SC', 'Comic Sans MS', cursive;
+    font-size: 1.05em; /* SC font reads a little small, so nudge it up */
+    border: 2px solid #0a0a0b;
+    box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.6);
+  }
+
+  /* Big noir display heading */
+  .noir-title {
+    @apply font-display font-bold uppercase tracking-wide text-bone;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Small uppercase "chapter" label above each section */
+  .noir-kicker {
+    @apply font-mono uppercase tracking-[0.35em] text-gold/80 text-xs sm:text-sm;
+  }
+
+  /* Glassy dirty panel used for cards */
+  .noir-panel {
+    @apply bg-charcoal/70 backdrop-blur-sm border border-white/5;
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04),
+      0 20px 50px -20px rgba(0, 0, 0, 0.9);
+  }
+
+  /* Primary gold button (Bangers comic display, spaced so it isn't cramped) */
+  .btn-gold {
+    @apply font-display uppercase tracking-wider text-base sm:text-lg text-ink
+           bg-gold px-5 py-2.5 transition-all duration-300
+           hover:bg-bone hover:shadow-gold;
+    border: 1px solid rgba(0, 0, 0, 0.4);
+  }
+
+  /* Secondary outline button */
+  .btn-outline {
+    @apply font-display uppercase tracking-wider text-base sm:text-lg text-bone/90
+           bg-transparent px-5 py-2.5 border border-gold/50 transition-all duration-300
+           hover:border-gold hover:text-gold hover:bg-gold/10;
+  }
+}
+
+/* ---- Hero name: bold comic-cover "logo" lettering with an extruded shadow ----
+   .hero-name-main = the big dominant top line (off-white + red/black shadow)
+   .hero-name-sub  = the line underneath (dirty gold + black/red shadow)
+   Edit the colors / shadow offsets here to restyle the hero name.            */
+.hero-name-main {
+  color: #efe7d2;
+  text-shadow: 3px 3px 0 #8c2f2a, 6px 6px 0 rgba(0, 0, 0, 0.55),
+    0 0 30px rgba(0, 0, 0, 0.6);
+}
+.hero-name-sub {
+  color: #c9a24b;
+  text-shadow: 2px 2px 0 #000000, 4px 4px 0 rgba(140, 47, 42, 0.5),
+    0 0 26px rgba(0, 0, 0, 0.5);
+}
+
+/* ---- Gritty film-grain texture overlay (very light) ---- */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- Vignette: dark edges for a cinematic frame ---- */
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  box-shadow: inset 0 0 220px 60px rgba(0, 0, 0, 0.9);
+}
+
+/* Respect users who prefer reduced motion (turns off heavy animations) */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
