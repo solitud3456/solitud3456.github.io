@@ -5,11 +5,21 @@
    buttons). The visuals below react to your mouse.
    ========================================================================== */
 
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { portfolioData } from '../data/portfolioData.js'
 import { scrollToId, useIsMobile } from '../lib/helpers.js'
 import RainOverlay from './RainOverlay.jsx'
+
+/* ---- HERO BACKGROUND DIALS YOU CAN TWEAK ----
+   The image. Put the file in public/images/backgrounds/ and keep this name,
+   or change the name here AND there to use a different picture.              */
+const HERO_IMAGE = '/images/backgrounds/hero-street.png'
+// Image brightness: 1 = normal, lower = darker (e.g. 0.8), higher = brighter (1.1).
+const HERO_IMAGE_BRIGHTNESS = 0.9
+// Dark overlay over the image (0 = none, 1 = pure black). Higher = darker image
+// but more readable hero text.
+const HERO_OVERLAY_DARKNESS = 0.45
 
 // The floating comic "panels" behind the title. They drift and react to mouse.
 const panels = [
@@ -23,6 +33,7 @@ export default function Hero() {
   const { hero } = portfolioData
   const isMobile = useIsMobile()
   const ref = useRef(null)
+  const [imgOk, setImgOk] = useState(true)
 
   // Mouse position -> smooth spring values for parallax
   const mx = useMotionValue(0)
@@ -44,6 +55,29 @@ export default function Hero() {
       onMouseMove={onMouseMove}
       className="relative flex min-h-screen w-full items-center justify-center overflow-hidden px-5 pt-20"
     >
+      {/* Full-bleed rainy-street background image (bottom layer) */}
+      <div className="pointer-events-none absolute inset-0">
+        {imgOk && (
+          <img
+            src={HERO_IMAGE}
+            alt=""
+            aria-hidden="true"
+            onError={() => setImgOk(false)}
+            className="absolute inset-0 h-full w-full object-cover object-center"
+            style={{ filter: `brightness(${HERO_IMAGE_BRIGHTNESS})` }}
+          />
+        )}
+        {/* dark overlay so the hero text stays readable */}
+        <div
+          className="absolute inset-0"
+          style={{ backgroundColor: `rgba(10,10,11,${HERO_OVERLAY_DARKNESS})` }}
+        />
+        {/* top/bottom blending so the hero merges with the navbar + next section */}
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-ink to-transparent" />
+      </div>
+
+      {/* Rain (above the image, behind the text) */}
       <RainOverlay />
 
       {/* Soft drifting glows (the "lanterns") */}
